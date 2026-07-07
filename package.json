@@ -1,0 +1,13 @@
+{
+  "name": "rotacesme",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:mobile": "npm run web --workspace mobile",
+    "dev:admin": "npm run dev --workspace admin",
+    "build:mobile": "npx expo export --platform web",
+    "build:admin": "npm run build --workspace admin"
+  }
+}
