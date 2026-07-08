@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* "Gece Rotası" tasarım tokenları — bkz. docs/prd/01-tasarim-sistemi.md §8 */
+@theme {
+  --color-abyss: #0b1210;
+  --color-panel: #0e1714;
+  --color-deepsea: #12332a;
+  --color-glass: rgba(236, 253, 245, 0.06);
+  --color-glass-strong: rgba(236, 253, 245, 0.1);
+  --color-glass-border: rgba(236, 253, 245, 0.12);
+  --color-mint: #3be8a0;
+  --color-mint-dim: rgba(59, 232, 160, 0.15);
+  --color-amber: #f5b341;
+  --color-iris: #8b7cf6;
+  --color-foam: #edf7f2;
+  --color-sage: #8fa79c;
+  --color-coral: #f87171;
+  --color-on-mint: #06281b;
+
+  --font-display: var(--font-sora);
+  --font-body: var(--font-figtree);
+  --font-mono: var(--font-plex-mono);
+
+  --radius-card: 20px;
+  --radius-pill: 999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-abyss);
+  color: var(--color-foam);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-on-mint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  color-scheme: dark;
 }
